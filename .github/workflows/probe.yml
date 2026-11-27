@@ -1,0 +1,24 @@
+name: probe
+on: push
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '25' }
+      - run: |
+          set -x
+          curl -s https://fill.papermc.io/v3/projects/paper/versions/26.3/builds/latest -H 'User-Agent: probe' > b.json
+          cat b.json | head -c 2000; echo
+          URL=$(python3 -c "import json;print(json.load(open('b.json'))['downloads']['server:default']['url'])")
+          curl -sL -o paper.jar "$URL"
+          java -Dpaperclip.patchonly=true -jar paper.jar || true
+          find . -name '*.jar' | head -200
+          find libraries -iname '*sqlite*'
+          for j in versions/*/*.jar; do unzip -p "$j" version.json; done
+          curl -s https://repo.papermc.io/repository/maven-public/io/papermc/paper/paper-api/maven-metadata.xml | grep -o '<version>26.3[^<]*' | tail -5
+          curl -s https://maven.enginehub.org/repo/com/sk89q/worldguard/worldguard-bukkit/maven-metadata.xml | grep -o '<version>[^<]*' | tail -8
+          curl -s https://plugins.gradle.org/m2/xyz/jpenilla/run-paper/xyz.jpenilla.run-paper.gradle.plugin/maven-metadata.xml | grep -o '<version>[^<]*' | tail -4
+          curl -s https://repo1.maven.org/maven2/net/luckperms/api/maven-metadata.xml | grep -o '<release>[^<]*'
+          curl -s https://repo1.maven.org/maven2/org/xerial/sqlite-jdbc/maven-metadata.xml | grep -o '<release>[^<]*'
+          curl -s https://services.gradle.org/versions/current | head -c 300
