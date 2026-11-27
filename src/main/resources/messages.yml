@@ -1,0 +1,179 @@
+# KebabPassport messages (MiniMessage format: https://docs.advntr.dev/minimessage/format)
+# Placeholders like <player> are filled in by the plugin. <prefix> is the prefix below.
+# Missing keys fall back to the built-in defaults, so you only need to keep what you change.
+
+prefix: "<dark_gray>[<gold>Паспорт</gold>]</dark_gray>"
+
+help:
+  - "<gold><bold>Паспорт Кебабской Республики</bold></gold>"
+  - "<yellow>/pass</yellow> <gray>— открыть свой паспорт"
+  - "<yellow>/pass apply</yellow> <gray>— подать или изменить заявление на паспорт"
+  - "<yellow>/pass apply cancel</yellow> <gray>— отозвать заявление"
+  - "<yellow>/pass view <игрок></yellow> <gray>— попросить показать паспорт"
+  - "<yellow>/pass view accept|decline</yellow> <gray>— ответить на просьбу"
+  - "<yellow>/pass show <игрок></yellow> <gray>— показать свой паспорт игроку рядом"
+  - "<gray>Сотрудникам: <yellow>/pass applications, issue, edit, renew, revoke, reissue, residence, mark, permits, inspect, log"
+
+error:
+  players-only: "<prefix> <red>Эта команда только для игроков."
+  internal: "<prefix> <red>Внутренняя ошибка. Подробности в консоли сервера."
+  player-not-found: "<prefix> <red>Игрок <white><player></white> не найден."
+  no-permission: "<prefix> <red>Недостаточно прав."
+  no-passport: "<prefix> <red>У этого игрока нет действующего паспорта."
+  no-own-passport: "<prefix> <red>У вас нет паспорта. Подайте заявление: <yellow><click:run_command:'/pass apply'>/pass apply</click></yellow>"
+  unknown-city: "<prefix> <red>Неизвестный город: <white><city></white>."
+  unknown-territory: "<prefix> <red>Неизвестная территория: <white><territory></white>."
+
+dialog:
+  title: "<gold>Заявление на паспорт / Passport application"
+  body: "<gray>Заполните заявление. Затем лично придите в паспортный стол, где его рассмотрит сотрудник."
+  birth-label: "Дата рождения (ДД.ММ.ГГГГ) / Date of birth"
+  gender-label: "Пол / Sex"
+  city-label: "Город проживания / City of residence"
+  submit: "<green>Подать заявление"
+  submit-tooltip: "<gray>Отправить заявление в паспортный стол"
+  cancel: "<gray>Отмена"
+
+apply:
+  already-has-passport: "<prefix> <red>У вас уже есть паспорт. Для изменений обратитесь в паспортный стол."
+  no-cities: "<prefix> <red>В конфигурации нет ни одного города. Сообщите администрации."
+  pending: "<prefix> <yellow>Ваше заявление от <white><date></white> ожидает рассмотрения. Придите в паспортный стол. Изменить: <click:run_command:'/pass apply'><gold>/pass apply</gold></click>"
+  invalid-birthdate: "<prefix> <red>Неверная дата рождения «<white><value></white>». Формат: ДД.ММ.ГГГГ, например 15.03.2005."
+  retry: "<prefix> <gray>Попробуйте ещё раз: <click:run_command:'/pass apply'><gold>/pass apply</gold></click>"
+  invalid-gender: "<prefix> <red>Выберите пол из списка."
+  invalid-city: "<prefix> <red>Выберите город из списка."
+  submitted: "<prefix> <green>Заявление подано!</green> <gray>Дата рождения: <white><birth></white>, пол: <white><gender></white>, город: <white><city></white>. Теперь лично придите в паспортный стол."
+  updated: "<prefix> <green>Заявление обновлено.</green> <gray>Дата рождения: <white><birth></white>, пол: <white><gender></white>, город: <white><city></white>."
+  cancelled: "<prefix> <yellow>Заявление отозвано."
+  none: "<prefix> <gray>У вас нет поданного заявления."
+
+applications:
+  none: "<prefix> <gray>Нет заявлений на рассмотрении."
+  header: "<prefix> <gold>Заявления на рассмотрении: <white><count></white>"
+  entry: "<gray>• <white><player></white> <dark_gray>(<date>)</dark_gray> <gray>город: <white><city></white> <status>"
+  online: "<green>в сети"
+  offline: "<dark_gray>не в сети"
+  review-button: "<gold>[Рассмотреть]"
+
+office:
+  not-in-office: "<prefix> <red>Это можно сделать только в паспортном столе."
+
+issue:
+  citizen-offline: "<prefix> <red>Гражданин должен быть в сети и лично присутствовать в паспортном столе."
+  citizen-not-in-office: "<prefix> <red><white><player></white> должен находиться в этом же паспортном столе."
+  no-application: "<prefix> <red>У этого игрока нет поданного заявления."
+  application-changed: "<prefix> <red>Гражданин изменил заявление. Откройте его заново: /pass issue."
+  already-has-passport: "<prefix> <red>У этого игрока уже есть действующий паспорт."
+  review: "<prefix> <gold>Заявление <white><player></white></gold> <dark_gray>(<date>)</dark_gray><newline><gray>  Дата рождения: <white><birth></white><newline><gray>  Пол: <white><gender></white><newline><gray>  Город: <white><city></white><newline><gray>  На сервере с: <white><firstday></white>"
+  approve-button: "<green><bold>[Одобрить]</bold>"
+  approve-hover: "<green>Выдать паспорт"
+  reject-button: "<red><bold>[Отклонить]</bold>"
+  reject-hover: "<red>Отклонить с указанием причины"
+  issued: "<prefix> <green>Паспорт <white><number></white> выдан игроку <white><player></white>."
+  issued-citizen: "<prefix> <green>Поздравляем! Вам выдан паспорт <white><number></white>.</green> <gray>Выдал: <white><clerk></white>. Открыть: <click:run_command:'/pass'><gold>/pass</gold></click>"
+  rejected: "<prefix> <yellow>Заявление <white><player></white> отклонено."
+  rejected-citizen: "<prefix> <red>Ваше заявление отклонено.</red> <gray>Причина: <white><reason></white> (<clerk>)."
+
+edit:
+  invalid-date: "<prefix> <red>Неверная дата «<white><value></white>». Формат: ДД.ММ.ГГГГ."
+  unknown-field: "<prefix> <red>Неизвестное поле «<white><field></white>». Доступно: birthdate, gender, firstday, city."
+  done: "<prefix> <green>Паспорт <white><player></white> изменён: <white><field></white> = <white><value></white>."
+
+renew:
+  done: "<prefix> <green>Паспорт <white><player></white> продлён до <white><date></white>."
+  done-citizen: "<prefix> <green>Ваш паспорт продлён до <white><date></white>."
+
+revoke:
+  done: "<prefix> <yellow>Паспорт <white><number></white> (<player>) аннулирован."
+  done-citizen: "<prefix> <red>Ваш паспорт аннулирован.</red> <gray>Причина: <white><reason></white>"
+
+reissue:
+  done: "<prefix> <green>Паспорт <white><player></white> переоформлен, новый номер <white><number></white>."
+  done-citizen: "<prefix> <green>Ваш паспорт переоформлен. Новый номер: <white><number></white>."
+
+residence:
+  done: "<prefix> <green>Место жительства <white><player></white>: <white><city></white>."
+  done-citizen: "<prefix> <green>Ваше место жительства изменено: <white><city></white>."
+  same-city: "<prefix> <gray>Игрок уже проживает в этом городе."
+
+view:
+  target-offline: "<prefix> <red>Игрок <white><player></white> не в сети."
+  target-no-passport: "<prefix> <red>У игрока <white><player></white> нет паспорта."
+  cooldown: "<prefix> <red>Подождите <white><seconds></white> с. перед новой просьбой."
+  sent: "<prefix> <gray>Просьба показать паспорт отправлена игроку <white><player></white>. Она действует <seconds> с."
+  request: "<prefix> <yellow><white><player></white> просит показать ваш паспорт.</yellow>"
+  accept-button: "<green><bold>[Принять]</bold>"
+  decline-button: "<red><bold>[Отклонить]</bold>"
+  no-request: "<prefix> <gray>Нет активных просьб показать паспорт."
+  requester-left: "<prefix> <gray><player> уже вышел с сервера."
+  declined-owner: "<prefix> <gray>Вы отказались показывать паспорт игроку <white><player></white>."
+  declined: "<prefix> <red><white><player></white> отказался показывать паспорт."
+  accepted-owner: "<prefix> <green>Вы показали паспорт игроку <white><player></white>."
+  accepted: "<prefix> <green><white><player></white> показывает вам свой паспорт."
+
+show:
+  too-far: "<prefix> <red><white><player></white> слишком далеко (не дальше <distance> блоков)."
+  shown: "<prefix> <green>Вы показали паспорт игроку <white><player></white>."
+  received: "<prefix> <gray><white><player></white> показывает вам свой паспорт."
+
+inspect:
+  done: "<prefix> <yellow>Проверка паспорта <white><player></white> записана в журнал."
+  notify-owner: "<prefix> <yellow>Ваш паспорт проверил <white><player></white>."
+
+mark:
+  unknown-type: "<prefix> <red>Неизвестный тип отметки «<white><type></white>». Доступно: position, permit, license, ban."
+  invalid-duration: "<prefix> <red>Неверный срок «<white><value></white>». Примеры: 7d, 2w, 3mo, 1y, 31.12.2026."
+  text-required: "<prefix> <red>Укажите текст отметки."
+  text-too-long: "<prefix> <red>Текст слишком длинный (максимум <max> символов)."
+  permit-denied: "<prefix> <red>Пропуска выдаёт мэр этой территории или сотрудник паспортного стола (в паспортном столе)."
+  added: "<prefix> <green>Отметка #<id> (<type>) добавлена игроку <white><player></white>, срок: <white><until></white>."
+  forever: "бессрочно"
+  added-citizen: "<prefix> <gray>В ваш паспорт добавлена отметка: <white><type></white> <target>"
+  removed: "<prefix> <yellow>Отметка #<id> у игрока <white><player></white> снята."
+  removed-citizen: "<prefix> <gray>С вашего паспорта снята отметка <white><type></white>. Причина: <white><reason></white>"
+  list-header: "<prefix> <gold>Отметки <white><player></white> (<number>):"
+  list-empty: "<gray>  нет отметок"
+  list-entry: "<gray>  #<id> <white><type></white> <target> <text> <dark_gray>— <issuer>, <date>, до <until></dark_gray> <state>"
+  state-active: "<green>действует"
+  state-expired: "<gray>истекла"
+  state-removed: "<red>снята"
+  state-replaced: "<dark_gray>заменена"
+  not-found: "<prefix> <red>Отметка #<id> не найдена в этом паспорте."
+  residence-not-removable: "<prefix> <red>Место жительства меняется командой /pass residence."
+  not-active: "<prefix> <red>Отметка #<id> уже неактивна."
+  permit-expired: "<prefix> <yellow>Срок вашего пропуска на территорию <white><territory></white> истёк."
+  ban-expired: "<prefix> <green>Запрет на въезд на территорию <white><territory></white> закончился."
+
+permits:
+  header: "<prefix> <gold>Пропуска: <white><territory></white> (<count>)"
+  entry: "<gray>• <white><player></white> <dark_gray>#<id>, до <until></dark_gray> <passport>"
+  passport-ok: "<green>паспорт действителен"
+  passport-invalid: "<red>паспорт недействителен"
+  revoke-button: "<red>[Отозвать]"
+
+log:
+  passport-not-found: "<prefix> <red>Паспорт <white><number></white> не найден."
+  header: "<prefix> <gold>Журнал: <white><query></white>, страница <page>"
+  empty: "<gray>  записей нет"
+  entry: "<dark_gray>#<id></dark_gray> <gray><time></gray> <yellow><action></yellow> <white><actor></white> <dark_gray>→</dark_gray> <white><subject></white>"
+  hover: "<gray>До: <white><before></white><newline><gray>После: <white><after></white><newline><gray>Детали: <white><details></white><newline><dark_gray>hash <hash>…"
+  next-button: "<gold>[Следующая страница]"
+  verify-started: "<prefix> <gray>Проверяю цепочку журнала…"
+  verify-ok: "<prefix> <green>Журнал цел: проверено записей: <white><count></white>."
+  verify-broken: "<prefix> <red>Цепочка нарушена на записи #<white><id></white> (<reason>). До неё проверено: <count>."
+  exported: "<prefix> <green>Журнал выгружен в <white><file></white> (записей: <count>)."
+
+admin:
+  reloaded: "<prefix> <green>Конфигурация и сообщения перезагружены."
+
+territory:
+  no-access: "<prefix> <red>Въезд на территорию <white><territory></white> только для жителей и по пропуску."
+  banned: "<prefix> <dark_red>Вам запрещён въезд на территорию <white><territory></white>."
+  moved-out: "<prefix> <red>У вас нет доступа к территории <white><territory></white>. Вы перемещены за её границу."
+
+expiry:
+  expired: "<prefix> <red>Ваш паспорт просрочен (<date>).</red> <gray>Продлите его в паспортном столе. Пропуска с просроченным паспортом не действуют."
+  soon: "<prefix> <yellow>Ваш паспорт истекает через <white><days></white> дн. (<date>).</yellow> <gray>Продлите его в паспортном столе."
+
+pack:
+  failed: "<prefix> <red>Не удалось загрузить ресурс-пак. Фото и печати в паспорте могут отображаться неправильно."

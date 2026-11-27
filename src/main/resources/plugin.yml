@@ -1,0 +1,64 @@
+name: KebabPassport
+version: '${version}'
+main: net.kebabrepublic.passport.KebabPassport
+api-version: '26.3'
+description: Passports, residency, permits and territory access for the Kebab Republic.
+authors: [maksym981]
+website: https://github.com/maksym981/kebab-passport
+depend: [WorldGuard, LuckPerms]
+softdepend: [DiscordSRV]
+
+# The /pass command (alias /passport) is registered through Paper's Brigadier API,
+# so it is intentionally not listed under "commands:".
+
+permissions:
+  passport.use:
+    description: Use /pass and open your own passport.
+    default: true
+  passport.apply:
+    description: Apply for a passport with /pass apply.
+    default: true
+  passport.view:
+    description: Request to view other passports (/pass view) and show yours (/pass show).
+    default: true
+  passport.issue:
+    description: Passport office clerk. Review applications, issue, edit, renew, revoke, reissue, change residence, grant permits in an office.
+    default: op
+  passport.staff:
+    description: See the staff page in passports.
+    default: op
+  passport.inspect:
+    description: Open any passport without consent (/pass inspect). Logged and posted to the staff channel.
+    default: op
+  passport.log:
+    description: Read, verify and export the audit log.
+    default: op
+  passport.bypass:
+    description: Ignore all territory restrictions and bans.
+    default: op
+  passport.admin:
+    description: Reload the plugin configuration.
+    default: op
+    children:
+      passport.use: true
+      passport.apply: true
+      passport.view: true
+      passport.issue: true
+      passport.staff: true
+      passport.inspect: true
+      passport.log: true
+      passport.mark.position: true
+      passport.mark.license: true
+      passport.mark.ban: true
+  passport.mark.position:
+    description: Add and remove "position" marks (government posts).
+    default: op
+  passport.mark.license:
+    description: Add and remove "license" marks.
+    default: op
+  passport.mark.ban:
+    description: Add and remove territory bans (court, guards).
+    default: op
+  # passport.mayor.<territoryId> (for example passport.mayor.mimozyr) lets a mayor grant,
+  # revoke and list permits for that territory from anywhere. It is checked dynamically and
+  # defaults to op.
