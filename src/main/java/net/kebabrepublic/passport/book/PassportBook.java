@@ -133,18 +133,18 @@ public final class PassportBook {
         field(b, "Дата рождения / Date of birth", Dates.format(p.birthDate()));
         String city = cfg.territoryLabel(p.city());
         if (cfg.city(p.city()).map(PluginConfig.Territory::capital).orElse(false)) {
-            city += " (столица / capital)";
+            city += " ★";
         }
-        field(b, "Место жительства / Residence", city);
-        field(b, "На сервере с / On server since", Dates.format(p.firstDay()));
+        field(b, "Город / City", city);
+        field(b, "Прибытие / Arrival", Dates.format(p.firstDay()));
     }
 
     // ------------------------------------------------------------------ page 3
 
     private static void issuance(PageBuilder b, Passport p, PassportState state) {
-        field(b, "Дата выдачи / Date of issue", Dates.format(p.issuedAt()));
-        field(b, "Действителен до / Valid until", Dates.format(p.expiresAt()));
-        field(b, "Кем выдан / Issued by", p.issuedByName());
+        field(b, "Выдан / Issued", Dates.format(p.issuedAt()));
+        field(b, "Годен до / Expires", Dates.format(p.expiresAt()));
+        field(b, "Выдал / Clerk", p.issuedByName());
         String status;
         int color;
         int stampColor;

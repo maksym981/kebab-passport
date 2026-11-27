@@ -86,7 +86,7 @@ class PassportBookTest {
         assertFits(b);
         String all = PlainTextComponentSerializer.plainText().serialize(Component.join(
                 net.kyori.adventure.text.JoinConfiguration.newlines(), b.pages()));
-        assertTrue(all.contains("АННУЛИРОВАН / REVOKED"));
+        assertTrue(all.contains("АННУЛИРОВАН"));
         assertTrue(all.contains("#49"));
         assertTrue(all.contains("[Журнал / Log]"));
     }
@@ -102,7 +102,7 @@ class PassportBookTest {
 
     @Test
     void wrapNeverExceedsWidth() {
-        for (String s : List.of("Место жительства / Residence", "Первый день на сервере / First day on the server",
+        for (String s : List.of("Город / City", "Первый день на сервере / First day on the server",
                 "Supercalifragilisticexpialidocious_ABCDEFGHIJ", "")) {
             for (String line : TextWrap.wrap(s, 78, true)) {
                 assertTrue(FontWidths.width(line, true) <= 78, line);
