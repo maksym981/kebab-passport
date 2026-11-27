@@ -1,0 +1,356 @@
+{
+  "providers": [
+    {
+      "type": "bitmap",
+      "file": "kebab:font/pixel.png",
+      "height": 16,
+      "ascent": 7,
+      "chars": [
+        "\ue000"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kebab:font/pixel.png",
+      "height": 16,
+      "ascent": 5,
+      "chars": [
+        "\ue001"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kebab:font/pixel.png",
+      "height": 16,
+      "ascent": 3,
+      "chars": [
+        "\ue002"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kebab:font/pixel.png",
+      "height": 16,
+      "ascent": 1,
+      "chars": [
+        "\ue003"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kebab:font/pixel.png",
+      "height": 16,
+      "ascent": -1,
+      "chars": [
+        "\ue004"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kebab:font/pixel.png",
+      "height": 16,
+      "ascent": -3,
+      "chars": [
+        "\ue005"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kebab:font/pixel.png",
+      "height": 16,
+      "ascent": -5,
+      "chars": [
+        "\ue006"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kebab:font/pixel.png",
+      "height": 16,
+      "ascent": -7,
+      "chars": [
+        "\ue007"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kebab:font/pixel.png",
+      "height": 16,
+      "ascent": -9,
+      "chars": [
+        "\ue008"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kebab:font/pixel.png",
+      "height": 16,
+      "ascent": -11,
+      "chars": [
+        "\ue009"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kebab:font/pixel.png",
+      "height": 16,
+      "ascent": -13,
+      "chars": [
+        "\ue00a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kebab:font/pixel.png",
+      "height": 16,
+      "ascent": -15,
+      "chars": [
+        "\ue00b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kebab:font/pixel.png",
+      "height": 16,
+      "ascent": -17,
+      "chars": [
+        "\ue00c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kebab:font/pixel.png",
+      "height": 16,
+      "ascent": -19,
+      "chars": [
+        "\ue00d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kebab:font/pixel.png",
+      "height": 16,
+      "ascent": -21,
+      "chars": [
+        "\ue00e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kebab:font/pixel.png",
+      "height": 16,
+      "ascent": -23,
+      "chars": [
+        "\ue00f"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kebab:font/pixel.png",
+      "height": 16,
+      "ascent": -25,
+      "chars": [
+        "\ue010"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kebab:font/pixel.png",
+      "height": 16,
+      "ascent": -27,
+      "chars": [
+        "\ue011"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kebab:font/pixel.png",
+      "height": 16,
+      "ascent": -29,
+      "chars": [
+        "\ue012"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kebab:font/pixel.png",
+      "height": 16,
+      "ascent": -31,
+      "chars": [
+        "\ue013"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kebab:font/pixel.png",
+      "height": 16,
+      "ascent": -33,
+      "chars": [
+        "\ue014"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kebab:font/pixel.png",
+      "height": 16,
+      "ascent": -35,
+      "chars": [
+        "\ue015"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kebab:font/pixel.png",
+      "height": 16,
+      "ascent": -37,
+      "chars": [
+        "\ue016"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kebab:font/pixel.png",
+      "height": 16,
+      "ascent": -39,
+      "chars": [
+        "\ue017"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kebab:font/pixel.png",
+      "height": 16,
+      "ascent": -41,
+      "chars": [
+        "\ue018"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kebab:font/pixel.png",
+      "height": 16,
+      "ascent": -43,
+      "chars": [
+        "\ue019"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kebab:font/pixel.png",
+      "height": 16,
+      "ascent": -45,
+      "chars": [
+        "\ue01a"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kebab:font/pixel.png",
+      "height": 16,
+      "ascent": -47,
+      "chars": [
+        "\ue01b"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kebab:font/pixel.png",
+      "height": 16,
+      "ascent": -49,
+      "chars": [
+        "\ue01c"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kebab:font/pixel.png",
+      "height": 16,
+      "ascent": -51,
+      "chars": [
+        "\ue01d"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kebab:font/pixel.png",
+      "height": 16,
+      "ascent": -53,
+      "chars": [
+        "\ue01e"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kebab:font/pixel.png",
+      "height": 16,
+      "ascent": -55,
+      "chars": [
+        "\ue01f"
+      ]
+    },
+    {
+      "type": "space",
+      "advances": {
+        "\ue101": -1,
+        "\ue111": 1,
+        "\ue102": -2,
+        "\ue112": 2,
+        "\ue103": -4,
+        "\ue113": 4,
+        "\ue104": -8,
+        "\ue114": 8,
+        "\ue105": -16,
+        "\ue115": 16,
+        "\ue106": -32,
+        "\ue116": 32,
+        "\ue107": -64,
+        "\ue117": 64
+      }
+    },
+    {
+      "type": "bitmap",
+      "file": "kebab:font/coat_of_arms.png",
+      "height": 32,
+      "ascent": 7,
+      "chars": [
+        "\ue200"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kebab:font/stamp.png",
+      "height": 32,
+      "ascent": 7,
+      "chars": [
+        "\ue201"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kebab:font/divider.png",
+      "height": 5,
+      "ascent": 5,
+      "chars": [
+        "\ue202"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kebab:font/frame_top.png",
+      "height": 7,
+      "ascent": 7,
+      "chars": [
+        "\ue203"
+      ]
+    },
+    {
+      "type": "bitmap",
+      "file": "kebab:font/frame_bottom.png",
+      "height": 7,
+      "ascent": 7,
+      "chars": [
+        "\ue204"
+      ]
+    }
+  ]
+}
