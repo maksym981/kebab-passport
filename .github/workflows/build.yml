@@ -47,6 +47,55 @@ jobs:
           name: test-reports
           path: target/surefire-reports/
 
+  smoke:
+    # Boots a real Paper 26.3 server with WorldGuard, WorldEdit and LuckPerms and checks that
+    # KebabPassport enables cleanly and its console commands work.
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: KebabPassport-plugin
+          path: target
+
+      - name: Start server and run smoke commands
+        run: |
+          mkfifo console
+          (SKIP_BUILD=1 ./scripts/run-server.sh < console > server.log 2>&1 &)
+          exec 3> console
+          for i in $(seq 1 240); do
+            grep -q 'Done (' server.log && break
+            sleep 1
+          done
+          grep -q 'Done (' server.log || { tail -100 server.log; exit 1; }
+          for cmd in "pass help" "pass applications" "pass log" "pass log verify" "pass log export" "pass reload" "pass log verify" "rg flags __global__ -w world"; do
+            echo "$cmd" >&3
+            sleep 2
+          done
+          echo "stop" >&3
+          for i in $(seq 1 60); do
+            pgrep -f paper.jar > /dev/null || break
+            sleep 1
+          done
+          cat server.log
+
+      - name: Check the log
+        run: |
+          grep -q 'Enabling KebabPassport' server.log
+          grep -q 'Database migrated to schema v1' server.log
+          grep -q 'Журнал цел' server.log
+          if grep -nE '(ERROR|SEVERE|Exception).*' server.log | grep -i -E 'kebab|passport'; then
+            echo "KebabPassport logged errors"; exit 1
+          fi
+
   release:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: build
