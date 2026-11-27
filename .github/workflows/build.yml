@@ -19,34 +19,33 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
-
-      - uses: gradle/actions/setup-gradle@v4
+          cache: maven
 
       - name: Build, test and pack
-        run: ./gradlew build --stacktrace
+        run: mvn -B -ntp verify
 
       - name: Show resource pack SHA-1
-        run: cat build/distributions/*.sha1
+        run: cat target/*.zip.sha1
 
       - uses: actions/upload-artifact@v4
         with:
           name: KebabPassport-plugin
-          path: build/libs/KebabPassport-*.jar
+          path: target/KebabPassport-*.jar
           if-no-files-found: error
 
       - uses: actions/upload-artifact@v4
         with:
           name: KebabPassport-resourcepack
           path: |
-            build/distributions/KebabPassport-pack-*.zip
-            build/distributions/KebabPassport-pack-*.zip.sha1
+            target/KebabPassport-pack-*.zip
+            target/KebabPassport-pack-*.zip.sha1
           if-no-files-found: error
 
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
           name: test-reports
-          path: build/reports/tests/
+          path: target/surefire-reports/
 
   release:
     if: startsWith(github.ref, 'refs/tags/v')
