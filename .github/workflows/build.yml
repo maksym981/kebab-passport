@@ -1,0 +1,70 @@
+name: Build
+
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build, test and pack
+        run: ./gradlew build --stacktrace
+
+      - name: Show resource pack SHA-1
+        run: cat build/distributions/*.sha1
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KebabPassport-plugin
+          path: build/libs/KebabPassport-*.jar
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KebabPassport-resourcepack
+          path: |
+            build/distributions/KebabPassport-pack-*.zip
+            build/distributions/KebabPassport-pack-*.zip.sha1
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: test-reports
+          path: build/reports/tests/
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          SHA1=$(cat dist/*.zip.sha1)
+          gh release create "$GITHUB_REF_NAME" dist/*.jar dist/*.zip dist/*.zip.sha1 \
+            --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" \
+            --notes "Resource pack SHA-1: \`$SHA1\`"
