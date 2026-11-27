@@ -1,0 +1,155 @@
+# ---------------------------------------------------------------------------
+#  KebabPassport configuration
+#  Reload with /pass reload after editing. Player-facing texts live in messages.yml.
+# ---------------------------------------------------------------------------
+
+# Time zone used for every date shown in passports, chat and Discord.
+timezone: "Europe/Moscow"
+
+republic:
+  name-ru: "Кебабская Республика"
+  name-en: "Kebab Republic"
+
+passport:
+  # Passport numbers look like ПС-000001. Numbers are never reused.
+  number-prefix: "ПС-"
+  number-digits: 6
+  # How long a passport is valid after issue or renewal, in calendar months.
+  validity-months: 3
+  # Owners are reminded on join this many days before expiry (and on every join once expired).
+  remind-days-before: 14
+
+# Genders offered in the application form. Keys are stored in the database; do not rename
+# a key that is already in use, only its labels.
+genders:
+  male:
+    ru: "Мужской"
+    en: "Male"
+  female:
+    ru: "Женский"
+    en: "Female"
+  other:
+    ru: "Иной"
+    en: "Other"
+
+# Cities and other territories. The key is the territory id used in commands, in the
+# WorldGuard flag "passport-territory" and in the permission passport.mayor.<id>.
+#
+#   type:            city | territory. Only cities can be chosen as residence.
+#   capital:         marks the capital (shown in the passport).
+#   name-ru/name-en: names shown in the passport and in messages.
+#   luckperms-group: (cities) LuckPerms group given to residents, used for DiscordSRV role sync.
+#   residents-of:    (territories) residents of this city may enter when the territory is closed.
+#                    Cities default to their own residents.
+#   mayor-webhook:   Discord webhook URL of the mayor channel. Empty = no notifications.
+territories:
+  mimozyr:
+    type: city
+    capital: true
+    name-ru: "Мимозырь-Таун"
+    name-en: "Mimozyr Town"
+    luckperms-group: "city_mimozyr"
+    mayor-webhook: ""
+  lgbt:
+    type: city
+    name-ru: "ЛГБТ-Сити"
+    name-en: "LGBT City"
+    luckperms-group: "city_lgbt"
+    mayor-webhook: ""
+  bi:
+    type: city
+    name-ru: "Би-Таун"
+    name-en: "Bi Town"
+    luckperms-group: "city_bi"
+    mayor-webhook: ""
+  cloud:
+    type: city
+    name-ru: "Клауд-Таун"
+    name-en: "Cloud Town"
+    luckperms-group: "city_cloud"
+    mayor-webhook: ""
+  # Example of a territory that is not a city:
+  # government:
+  #   type: territory
+  #   name-ru: "Правительственный квартал"
+  #   name-en: "Government Quarter"
+  #   residents-of: mimozyr
+  #   mayor-webhook: ""
+
+viewing:
+  # /pass view requests expire after this many seconds.
+  request-timeout-seconds: 60
+  # Minimum seconds between two /pass view requests from the same player.
+  request-cooldown-seconds: 15
+  # Maximum distance in blocks for /pass show.
+  show-distance: 6.0
+
+territory:
+  # How far a player is pushed back when bumping into a closed border.
+  push-back-strength: 0.8
+  # Blocks beyond the edge when moving someone out of a territory.
+  exit-margin: 2
+  # How often (in ticks) online players are re-checked, e.g. for permits expiring while inside.
+  sweep-interval-ticks: 40
+  # How often (in seconds) expired permits and bans are announced.
+  mark-expiry-check-seconds: 60
+  # Repeated border or ban violations by one player at one territory are grouped into one
+  # log entry and one Discord message per window.
+  violation-window-seconds: 300
+  border:
+    # glass = fake red glass wall only that player sees, particles = red dust, off = nothing.
+    style: glass
+    # Show the wall when the player is within this many blocks of the edge.
+    distance: 10
+    # Vertical extent of the wall relative to the player's feet.
+    height-below: 2
+    height-above: 4
+    # Safety cap on the number of fake blocks per player.
+    max-blocks: 400
+
+resource-pack:
+  enabled: true
+  # Public direct download URL of the zip, and its SHA-1 (40 hex characters).
+  # Both are printed by "./gradlew build" and attached to GitHub releases.
+  url: ""
+  sha1: ""
+  # Players must accept the pack; declining or failing the download kicks them.
+  required: true
+  prompt: "<gold>Кебабская Республика</gold> <gray>использует ресурс-пак для паспортов (фото, герб, печати). Пожалуйста, примите его."
+
+photo:
+  # Skins are only downloaded from these hosts.
+  allowed-hosts:
+    - "textures.minecraft.net"
+  # Downloaded skin textures are cached here (inside the plugin folder), by texture hash.
+  cache-folder: "skins"
+  # Delete cached textures that were not used for this many days. 0 = keep forever.
+  cache-max-age-days: 30
+
+discord:
+  # Name and avatar shown on webhook messages.
+  username: "Паспортный стол"
+  avatar-url: ""
+  # Thumbnail with the player's head. {uuid} and {name} are replaced.
+  head-url: "https://mc-heads.net/avatar/{uuid}/64"
+  webhooks:
+    # Passport issued/revoked/reissued, bans added/removed.
+    public: ""
+    # Forced inspections (guards, police, senior officials).
+    staff: ""
+  # Turn individual notification types on or off. Residency changes are never posted.
+  events:
+    passport-issued: true
+    passport-revoked: true
+    passport-reissued: true
+    ban-added: true
+    ban-removed: true
+    permit-granted: true
+    permit-revoked: true
+    permit-expired: true
+    inspection: true
+    violations: true
+
+log:
+  # Entries per page in /pass log.
+  page-size: 8
